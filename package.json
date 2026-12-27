@@ -1,6 +1,6 @@
 {
   "name": "longcall",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "type": "module",
   "description": "LongCall 98 — лёгкие аудиозвонки в стиле Windows 9x (веб + приложение для Windows и Linux)",
@@ -11,6 +11,7 @@
     "build:vendor": "esbuild tools/firebase-entry.js --bundle --format=esm --minify --legal-comments=none --outfile=vendor/firebase.js",
     "dist": "electron-builder --publish never",
     "dist:linux": "electron-builder --linux --publish never",
+    "dist:installer": "bash scripts/linux-installer/build-installer-appimage.sh x64",
     "dist:win": "electron-builder --win --publish never"
   },
   "devDependencies": {
@@ -57,7 +58,9 @@
         "entry": {
           "Name": "LongCall 98",
           "Comment": "Аудиозвонки в стиле Windows 9x",
-          "Categories": "Network;AudioVideo;"
+          "Categories": "Network;AudioVideo;",
+          "StartupWMClass": "longcall98",
+          "Keywords": "call;audio;voice;chat;longcall;"
         }
       },
       "artifactName": "longcall98-${version}-${arch}.${ext}"

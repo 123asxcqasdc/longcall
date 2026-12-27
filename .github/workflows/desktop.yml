@@ -47,6 +47,9 @@ jobs:
           for file in js/*.js electron/*.cjs; do node --check "$file"; done
           test -s vendor/firebase.js
           test -s electron/icons/512x512.png
+          # установщик для Linux — python-скрипт, проверяем синтаксис
+          python3 -m py_compile scripts/linux-installer/longcall-installer.py
+          bash -n scripts/linux-installer/build-installer-appimage.sh
           # .deb/.rpm требуют e-mail мейнтейнера, иначе electron-builder падает
           node -e "const p=require('./package.json'); if(!p.author||!p.author.email) throw new Error('package.json: author.email обязателен'); if(!p.build.linux.maintainer) throw new Error('package.json: build.linux.maintainer обязателен');"
           echo "sources ok"
@@ -56,6 +59,12 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
+      # Маленький AppImage-установщик (.deb из GitHub Releases) — только Linux
+      - name: Build Linux installer
+        if: matrix.flag == '--linux'
+        shell: bash
+        run: bash scripts/linux-installer/build-installer-appimage.sh x64
+
       - name: Check packaged files
         shell: bash
         run: |
@@ -64,8 +73,9 @@ jobs:
             # установщик и portable — два разных файла, иначе они затирают друг друга
             test "$(ls release/*.exe | wc -l)" -ge 2 || { echo "ожидалось 2 .exe, найдено $(ls release/*.exe | wc -l)"; exit 1; }
           else
-            test "$(ls release/*.AppImage | wc -l)" -ge 1
+            test "$(ls release/*.AppImage | wc -l)" -ge 2 || { echo "ожидалось 2 .AppImage (программа + установщик), найдено $(ls release/*.AppImage | wc -l)"; exit 1; }
             test "$(ls release/*.deb | wc -l)" -ge 1
+            test "$(ls release/*installer*.AppImage | wc -l)" -eq 1 || { echo "установщик не собрался"; exit 1; }
           fi
           echo "artifacts ok"
 
