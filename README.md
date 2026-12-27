@@ -75,16 +75,17 @@ npm run dist:win     # установщик (setup.exe) + portable.exe → relea
 
 | Файл | Что это |
 | --- | --- |
-| `longcall98-1.2.3-setup.exe` | мастер установки (NSIS, `oneClick: false`) |
-| `longcall98-1.2.3-portable.exe` | запуск без установки |
-| `longcall98-1.2.3-x86_64.AppImage` | Linux, без установки |
-| `longcall98-1.2.3-amd64.deb` | Linux, Debian/Ubuntu |
+| `longcall98-1.2.4-setup.exe` | мастер установки (NSIS, `oneClick: false`) |
+| `longcall98-1.2.4-portable.exe` | запуск без установки |
+| `longcall98-installer-1.2.4-x86_64.AppImage` | **установщик для Linux** (~1 МБ): сам скачивает и ставит `.deb` |
+| `longcall98-1.2.4-x86_64.AppImage` | Linux, без установки |
+| `longcall98-1.2.4-amd64.deb` | Linux, Debian/Ubuntu |
 
 Workflow [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) собирает оба
 варианта на GitHub-раннерах и прикрепляет файлы к релизу при пуше тега `v*`:
 
 ```bash
-git tag v1.2.3 && git push origin v1.2.3
+git tag v1.2.4 && git push origin v1.2.4
 ```
 
 Иконки пересобираются скриптом `tools/make-icons.py` (нужен Pillow, только для разработки):
@@ -96,6 +97,33 @@ python3 -m venv .venv && .venv/bin/pip install pillow
 
 Windows-сборка не подписана — SmartScreen может показать предупреждение.
 Кросс-компиляция делается на соответствующей ОС: на Linux собирается Linux, на Windows — Windows.
+
+### Установщик для Linux
+
+`longcall98-installer-<версия>-x86_64.AppImage` — маленький (около 1 МБ)
+мастер установки в том же духе, что у [uliblock](https://github.com/123asxcqasdc/uliblock),
+только без rpm: пакет только `.deb`.
+
+```bash
+chmod +x longcall98-installer-1.2.4-x86_64.AppImage
+./longcall98-installer-1.2.4-x86_64.AppImage
+```
+
+- Установщик не везёт программу внутри себя: он спрашивает GitHub Releases,
+  находит последний релиз, скачивает `longcall98-<версия>-amd64.deb`
+  (около 96 МБ) и ставит его через `pkexec` → `apt-get install` (или `dpkg -i`
+  с последующим `apt-get install -f`). Поэтому файл крошечный и не устаревает.
+- Окно — GTK3-мастер: версия, размер, строка прогресса, журнал установки и
+  кнопка «Запустить» после успеха. Если GTK нет — zenity, если нет и его —
+  консоль. Язык берётся из `LANG` (`ru`/`en`).
+- Нужен `python3` — в Debian/Ubuntu он есть из коробки; на системах без
+  `dpkg`/`apt` установщик честно скажет, что не умеет, и предложит AppImage.
+- Флаги: `--cli` (без графики), `--auto` (без вопросов), `--tag v1.2.4`
+  (конкретный релиз), `--deb путь.deb` (поставить локальный файл),
+  `--no-relaunch`, `--lang ru|en`, `--version`.
+- Сборка: `npm run dist:installer` → `release/longcall98-installer-<версия>-x86_64.AppImage`.
+  Скрипт `scripts/linux-installer/build-installer-appimage.sh` собирает AppDir
+  и упаковывает его через `appimagetool` (скачивается в `.cache-tools/`).
 
 ### Ссылки между веб-версией и приложением
 
@@ -302,9 +330,9 @@ GitHub Pages — это статика, и браузер держит `js` и `
 
 ```html
 <script type="importmap">
-{ "imports": { "./js/main.js": "./js/main.js?v=1.2.3", … } }
+{ "imports": { "./js/main.js": "./js/main.js?v=1.2.4", … } }
 </script>
-<script type="module" src="js/main.js?v=1.2.3"></script>
+<script type="module" src="js/main.js?v=1.2.4"></script>
 ```
 
 - `js/config.js` → `APP.version` — единственный источник версии;
@@ -471,6 +499,7 @@ css/desktop.css         режим настольного приложения
 vendor/firebase.js      собранный Firebase SDK (auth + database)
 tools/check-assets.mjs  проверка версий и import map (запускается в CI)
 electron/               обёртка для Windows и Linux
+scripts/linux-installer/ установщик для Linux: python-мастер + сборка AppImage
 tools/firebase-entry.js точка входа для сборки SDK
 ```
 
