@@ -24,7 +24,7 @@ export const APP_SCHEME = "longcall";
 
 export const APP = {
   name: "LongCall 98",
-  version: "1.2.2",
+  version: "1.2.3",
   maxParticipants: 4,
   maxRecent: 12,
   // Код комнаты. Раньше было ровно 4 цифры — это 9000 вариантов, код можно
