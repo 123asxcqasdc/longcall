@@ -75,16 +75,16 @@ npm run dist:win     # установщик (setup.exe) + portable.exe → relea
 
 | Файл | Что это |
 | --- | --- |
-| `longcall98-1.2.1-setup.exe` | мастер установки (NSIS, `oneClick: false`) |
-| `longcall98-1.2.1-portable.exe` | запуск без установки |
-| `longcall98-1.2.1-x86_64.AppImage` | Linux, без установки |
-| `longcall98-1.2.1-amd64.deb` | Linux, Debian/Ubuntu |
+| `longcall98-1.2.3-setup.exe` | мастер установки (NSIS, `oneClick: false`) |
+| `longcall98-1.2.3-portable.exe` | запуск без установки |
+| `longcall98-1.2.3-x86_64.AppImage` | Linux, без установки |
+| `longcall98-1.2.3-amd64.deb` | Linux, Debian/Ubuntu |
 
 Workflow [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) собирает оба
 варианта на GitHub-раннерах и прикрепляет файлы к релизу при пуше тега `v*`:
 
 ```bash
-git tag v1.2.1 && git push origin v1.2.1
+git tag v1.2.3 && git push origin v1.2.3
 ```
 
 Иконки пересобираются скриптом `tools/make-icons.py` (нужен Pillow, только для разработки):
@@ -302,9 +302,9 @@ GitHub Pages — это статика, и браузер держит `js` и `
 
 ```html
 <script type="importmap">
-{ "imports": { "./js/main.js": "./js/main.js?v=1.2.1", … } }
+{ "imports": { "./js/main.js": "./js/main.js?v=1.2.3", … } }
 </script>
-<script type="module" src="js/main.js?v=1.2.1"></script>
+<script type="module" src="js/main.js?v=1.2.3"></script>
 ```
 
 - `js/config.js` → `APP.version` — единственный источник версии;

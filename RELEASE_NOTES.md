@@ -17,7 +17,7 @@ chmod +x longcall98-1.2.2-x86_64.AppImage
 **Linux · deb** (Debian, Ubuntu, Mint и производные):
 
 ```bash
-sudo apt install ./longcall98-1.2.2-amd64.deb
+sudo apt install ./longcall98-1.2.3-amd64.deb
 ```
 
 ## Что нового в 1.2.2
