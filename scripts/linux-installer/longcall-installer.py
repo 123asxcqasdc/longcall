@@ -492,14 +492,23 @@ def gtk_wizard(job):
     window.add(outer)
 
     head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+
+    # Значок в шапке — ровно 48×48. В AppDir иконка лежит в 512×512, и если
+    # отдать её Gtk.Image как есть, она растягивается на пол-окна.
     icon_path = os.path.realpath(os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
         "..", "share", "icons", "hicolor", "512x512", "apps", f"{SLUG}.png"))
+    icon = None
     if os.path.isfile(icon_path):
         try:
-            head.pack_start(Gtk.Image.new_from_file(icon_path), False, False, 0)
+            from gi.repository import GdkPixbuf
+            pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(icon_path, 48, 48, True)
+            icon = Gtk.Image.new_from_pixbuf(pixbuf)
         except Exception:
-            pass
+            icon = None
+    if icon is not None:
+        icon.set_valign(Gtk.Align.START)
+        head.pack_start(icon, False, False, 0)
 
     titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
     name_label = Gtk.Label(xalign=0)
