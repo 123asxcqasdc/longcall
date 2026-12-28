@@ -75,17 +75,17 @@ npm run dist:win     # установщик (setup.exe) + portable.exe → relea
 
 | Файл | Что это |
 | --- | --- |
-| `longcall98-1.2.4-setup.exe` | мастер установки (NSIS, `oneClick: false`) |
-| `longcall98-1.2.4-portable.exe` | запуск без установки |
-| `longcall98-installer-1.2.4-x86_64.AppImage` | **установщик для Linux** (~1 МБ): сам скачивает и ставит `.deb` |
-| `longcall98-1.2.4-x86_64.AppImage` | Linux, без установки |
-| `longcall98-1.2.4-amd64.deb` | Linux, Debian/Ubuntu |
+| `longcall98-1.2.5-setup.exe` | мастер установки (NSIS, `oneClick: false`) |
+| `longcall98-1.2.5-portable.exe` | запуск без установки |
+| `longcall98-installer-1.2.5-x86_64.AppImage` | **установщик для Linux** (~1 МБ): сам скачивает и ставит `.deb` |
+| `longcall98-1.2.5-x86_64.AppImage` | Linux, без установки |
+| `longcall98-1.2.5-amd64.deb` | Linux, Debian/Ubuntu |
 
 Workflow [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) собирает оба
 варианта на GitHub-раннерах и прикрепляет файлы к релизу при пуше тега `v*`:
 
 ```bash
-git tag v1.2.4 && git push origin v1.2.4
+git tag v1.2.5 && git push origin v1.2.5
 ```
 
 Иконки пересобираются скриптом `tools/make-icons.py` (нужен Pillow, только для разработки):
@@ -105,8 +105,8 @@ Windows-сборка не подписана — SmartScreen может пока
 только без rpm: пакет только `.deb`.
 
 ```bash
-chmod +x longcall98-installer-1.2.4-x86_64.AppImage
-./longcall98-installer-1.2.4-x86_64.AppImage
+chmod +x longcall98-installer-1.2.5-x86_64.AppImage
+./longcall98-installer-1.2.5-x86_64.AppImage
 ```
 
 - Установщик не везёт программу внутри себя: он спрашивает GitHub Releases,
@@ -118,7 +118,7 @@ chmod +x longcall98-installer-1.2.4-x86_64.AppImage
   консоль. Язык берётся из `LANG` (`ru`/`en`).
 - Нужен `python3` — в Debian/Ubuntu он есть из коробки; на системах без
   `dpkg`/`apt` установщик честно скажет, что не умеет, и предложит AppImage.
-- Флаги: `--cli` (без графики), `--auto` (без вопросов), `--tag v1.2.4`
+- Флаги: `--cli` (без графики), `--auto` (без вопросов), `--tag v1.2.5`
   (конкретный релиз), `--deb путь.deb` (поставить локальный файл),
   `--no-relaunch`, `--lang ru|en`, `--version`.
 - Сборка: `npm run dist:installer` → `release/longcall98-installer-<версия>-x86_64.AppImage`.
@@ -330,9 +330,9 @@ GitHub Pages — это статика, и браузер держит `js` и `
 
 ```html
 <script type="importmap">
-{ "imports": { "./js/main.js": "./js/main.js?v=1.2.4", … } }
+{ "imports": { "./js/main.js": "./js/main.js?v=1.2.5", … } }
 </script>
-<script type="module" src="js/main.js?v=1.2.4"></script>
+<script type="module" src="js/main.js?v=1.2.5"></script>
 ```
 
 - `js/config.js` → `APP.version` — единственный источник версии;
